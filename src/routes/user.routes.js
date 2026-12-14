@@ -1,20 +1,24 @@
-import {Router} from 'express';
-import {registerUser} from '../controllers/user.controller.js';
+import { Router } from "express";
+import { 
+    registerUser, 
+} from "../controllers/user.controller.js";
+import {upload} from "../middlewares/multer.midddleware.js"
+
+
 const router = Router()
-import {upload} from '../middlewares/multer.midddleware.js'
 
 router.route("/register").post(
     upload.fields([
         {
-            name:"avatar" , 
+            name: "avatar",
             maxCount: 1
-        },
+        }, 
         {
-            name:"coverImage ",
-            maxCount:1
+            name: "coverImage",
+            maxCount: 1
         }
     ]),
-    registerUser)
-
+    registerUser
+    )
 
 export default router
